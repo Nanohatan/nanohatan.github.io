@@ -1,5 +1,5 @@
 baseURL = 'https://nanohatan.github.io/'
-languageCode = 'ja'
+locale = 'ja'
 title = 'My New Hugo Site'
 metaDataFormat = "yaml"
 
