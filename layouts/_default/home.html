@@ -1,13 +1,58 @@
 {{ define "main" }}
-<div class="container py-5">
-  {{ with .Title }}<h1 class="mb-4">{{ . }}</h1>{{ end }}
-  {{ with .Content }}<div class="mb-4">{{ . }}</div>{{ end }}
-  <ul class="list-unstyled fs-4">
-    {{- range site.Menus.main }}
-    {{- if ne .URL "/" }}
-    <li class="mb-2"><a class="link-dark" href="{{ .URL }}">{{ .Name }}</a></li>
-    {{- end }}
-    {{- end }}
-  </ul>
+<style>
+  .dog-track {
+    position: relative;
+    overflow: hidden;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+  }
+  .dog {
+    position: absolute;
+    left: 0;
+    font-size: 2rem;
+    white-space: nowrap;
+    animation: dog-run 8s linear infinite;
+  }
+  .dog-hop {
+    position: relative;
+    display: inline-block;
+    animation: dog-hop 0.3s ease-in-out infinite alternate;
+  }
+  /* 2つのポーズを重ねて交互に出し、足を動かす */
+  .dog-frame-b { position: absolute; top: 0; left: 0; visibility: hidden; }
+  .dog-legs-a { animation: dog-frame-a 0.3s steps(1) infinite; }
+  .dog-legs-b { animation: dog-frame-b 0.3s steps(1) infinite; }
+  @keyframes dog-run {
+    from { transform: translateX(-100%); }
+    to   { transform: translateX(100vw); }
+  }
+  @keyframes dog-hop {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-0.4rem); }
+  }
+  @keyframes dog-frame-a {
+    0%   { visibility: visible; }
+    50%  { visibility: hidden; }
+  }
+  @keyframes dog-frame-b {
+    0%   { visibility: hidden; }
+    50%  { visibility: visible; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dog, .dog-hop, .dog-legs-a, .dog-legs-b { animation: none; }
+    .dog { left: 50%; transform: translateX(-50%); }
+  }
+</style>
+
+<div class="dog-track" aria-label="走っている犬">
+  <div class="dog" aria-hidden="true">
+    <span class="dog-hop">
+      <span class="dog-legs-a">ε=ε=┌(U^ｪ^U)┘</span>
+      <span class="dog-frame-b dog-legs-b">ε=ε=└(U^ｪ^U)┐</span>
+    </span>
+  </div>
 </div>
+
+{{ with .Content }}<div class="container">{{ . }}</div>{{ end }}
 {{ end }}

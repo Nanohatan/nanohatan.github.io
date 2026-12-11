@@ -9,10 +9,6 @@ metaDataFormat = "yaml"
   weight = 1
 
 [[menus.main]]
-  name = "記"
-  url = "/ki"
-  weight = 2
-[[menus.main]]
   name = "誰"
   url = "/da"
   weight = 3
